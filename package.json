@@ -1,0 +1,63 @@
+{
+  "name": "recitura",
+  "version": "1.0.0",
+  "description": "Open-source fixed-content memory practice toolkit and project archive",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "ng": "ng",
+    "dev": "ng serve --proxy-config proxy.conf.json",
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "build:pages": "npm run build && npm run pages:prepare",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:coverage": "ng test --code-coverage --watch=false --browsers=ChromeHeadless",
+    "test:all": "npm run api:test && npm run test:coverage",
+    "lint": "ng lint",
+    "preview": "npx http-server dist/recitura/browser",
+    "pages:prepare": "mkdir -p dist/recitura/browser && cp _worker.js dist/recitura/browser/_worker.js",
+    "oss:export": "bash scripts/prepare-open-source-export.sh /tmp/recitura-open-source",
+    "api:dev": "npm --prefix backend run dev",
+    "api:test": "npm --prefix backend test",
+    "test:vnext": "vitest run",
+    "typecheck:vnext": "tsc -p tsconfig.vnext.json --noEmit",
+    "slice0:check": "npm run typecheck:vnext && npm run test:vnext"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^20.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/compiler": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/platform-browser": "^20.0.0",
+    "@angular/platform-browser-dynamic": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@supabase/supabase-js": "^2.99.3",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.0.0",
+    "@angular/cli": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
+    "@types/jasmine": "~5.1.0",
+    "@types/node": "^22.13.10",
+    "autoprefixer": "^10.4.0",
+    "jasmine-core": "~5.1.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "tsx": "^4.20.5",
+    "typescript": "~5.8.0",
+    "vitest": "^3.2.4"
+  }
+}

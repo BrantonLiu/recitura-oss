@@ -1,0 +1,11 @@
+{
+  "name": "@recitura/api",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Recitura vNext api application shell",
+  "type": "module",
+  "dependencies": {
+    "@recitura/contracts": "0.0.0",
+    "fastify": "^5.2.1"
+  }
+}
